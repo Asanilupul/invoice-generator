@@ -1,0 +1,206 @@
+[
+  {
+    "customerName": "SH_Siyasra 704",
+    "items": [
+      {
+        "description": "asas",
+        "price": 1000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "asas",
+        "price": 2000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "zsdgdsg",
+        "price": 5000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      }
+    ],
+    "currency": "LKR",
+    "globalDiscount": 0,
+    "invoiceNum": "28122501",
+    "date": "2025-12-28T09:00:04.990Z",
+    "subTotal": 8000,
+    "globalDiscountAmount": 0,
+    "finalTotal": 8000
+  },
+  {
+    "customerName": "fsdf",
+    "items": [
+      {
+        "description": "sdds",
+        "price": 122,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "sdsd",
+        "price": 5000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "dsfsdf",
+        "price": 2000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      }
+    ],
+    "currency": "LKR",
+    "globalDiscount": 0,
+    "invoiceNum": "28122501",
+    "date": "2025-12-28T09:03:07.457Z",
+    "subTotal": 7122,
+    "globalDiscountAmount": 0,
+    "finalTotal": 7122
+  },
+  {
+    "customerName": "SH_Negombo",
+    "items": [
+      {
+        "description": "fsdfsd",
+        "price": 5000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "fsdfsdf",
+        "price": 2000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "dfg",
+        "price": 1000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      }
+    ],
+    "currency": "LKR",
+    "globalDiscount": 0,
+    "invoiceNum": "28122502",
+    "date": "2025-12-28T09:06:02.933Z",
+    "subTotal": 8000,
+    "globalDiscountAmount": 0,
+    "finalTotal": 8000
+  },
+  {
+    "customerName": "dada",
+    "items": [
+      {
+        "description": "fsdfsd",
+        "price": 5000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "fsdfsdf",
+        "price": 2000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "dfg",
+        "price": 1000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      }
+    ],
+    "currency": "LKR",
+    "globalDiscount": 0,
+    "invoiceNum": "28122503",
+    "date": "2025-12-28T09:06:44.836Z",
+    "subTotal": 8000,
+    "globalDiscountAmount": 0,
+    "finalTotal": 8000,
+    "status": "Paid",
+    "paymentMethod": "Cash",
+    "paymentDate": "2025-12-28T09:59:40.190Z"
+  },
+  {
+    "customerName": "SH_Siyasra 704",
+    "items": [
+      {
+        "description": "ssa",
+        "price": 1200,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "sdasd",
+        "price": 5000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      }
+    ],
+    "currency": "LKR",
+    "globalDiscount": 0,
+    "docType": "quotation",
+    "invoiceNum": "QE28122504",
+    "date": "2025-12-28T09:33:10.755Z",
+    "subTotal": 6200,
+    "globalDiscountAmount": 0,
+    "finalTotal": 6200
+  },
+  {
+    "customerName": "SH_Siyasra 704",
+    "items": [
+      {
+        "description": "dff",
+        "price": 5000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      },
+      {
+        "description": "dsads",
+        "price": 2000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": true
+      },
+      {
+        "description": "sadasd",
+        "price": 1000,
+        "qty": 1,
+        "discount": 10,
+        "isFree": false
+      },
+      {
+        "description": "sdasdas",
+        "price": 50000,
+        "qty": 1,
+        "discount": 0,
+        "isFree": false
+      }
+    ],
+    "currency": "LKR",
+    "globalDiscount": 20,
+    "docType": "invoice",
+    "invoiceNum": "28122505",
+    "status": "Unpaid",
+    "date": "2025-12-28T10:40:46.143Z",
+    "subTotal": 55900,
+    "globalDiscountAmount": 11180,
+    "finalTotal": 44720
+  }
+]

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap Marketing - Advanced Invoice System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background: #2c3e50;
+            color: white;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            font-size: 18px;
+            color: #20B2AA;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-bottom: 3px solid transparent;
+            padding: 0 10px;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        .nav-link.active {
+            color: #fff;
+            border-bottom: 3px solid #20B2AA;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .page-section {
+            display: none;
+            margin-top: 90px;
+            padding: 0 20px 60px 20px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 24px;
+            border-left: 5px solid #20B2AA;
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #20B2AA;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.1);
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            padding: 12px 20px;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background-color: #20B2AA;
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #1a9a92;
+            transform: translateY(-1px);
+        }
+
+        .btn-generate {
+            background-color: #2c3e50;
+            color: white;
+            width: 100%;
+            font-size: 16px;
+            margin-top: 35px;
+            padding: 18px;
+        }
+
+        .btn-generate:hover {
+            background-color: #1a252f;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-remove {
+            background: #ffeded;
+            color: #e74c3c;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-remove:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .doc-type-card {
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+            display: flex;
+            gap: 40px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .radio-label input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+        }
+
+        .stat-card.billed {
+            background: #e6f7f7;
+        }
+
+        .stat-card.billed::before {
+            background: #20B2AA;
+        }
+
+        .stat-card.collected {
+            background: #f0fdf4;
+        }
+
+        .stat-card.collected::before {
+            background: #22c55e;
+        }
+
+        .stat-card.pending {
+            background: #fff1f2;
+        }
+
+        .stat-card.pending::before {
+            background: #ef4444;
+        }
+
+        .stat-card.summary {
+            background: #f8fafc;
+        }
+
+        .stat-card.summary::before {
+            background: #64748b;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        #historyList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            background: white;
+            border: 1px solid #f1f1f1;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            border-color: #20B2AA;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 400px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-logo">SNAP MARKETING</div>
+        <div class="nav-links">
+            <a href="#" onclick="showSection('invoicing')" class="nav-link active" id="nav-btn-invoicing">Invoicing</a>
+            <a href="#" onclick="showSection('history')" class="nav-link" id="nav-btn-history">History List</a>
+            <a href="#" id="nav-finance" onclick="showSection('finance')" class="nav-link"
+                style="display: none;">Finance Hub</a>
+            <a href="#" id="nav-payments" onclick="showSection('payments')" class="nav-link"
+                style="display: none;">Payments</a>
+            <a href="admin.html" class="nav-link" style="color: #20B2AA;">Users</a>
+        </div>
+        <button onclick="logout()"
+            style="background: #e74c3c; color: white; font-size: 12px; padding: 8px 15px;">Logout</button>
+    </nav>
+
+    <!-- Invoicing Section -->
+    <div id="section-invoicing" class="page-section active">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px;">
+                <h1 style="color: #2c3e50; margin: 0; border: none; padding: 0;">Create Document</h1>
+                <div
+                    style="display: flex; gap: 10px; align-items: center; background: #f8fafc; padding: 5px 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <span style="font-size: 12px; font-weight: bold; color: #64748b;">Fetch & Edit:</span>
+                    <input type="text" id="recallNumberInvoicing" placeholder="Enter ID..."
+                        style="width: 120px; padding: 6px 10px; font-size: 12px; height: 32px;">
+                    <button onclick="recallInvoicing()"
+                        style="background: #2c3e50; color: white; padding: 6px 12px; font-size: 12px; height: 32px; border-radius: 5px; width: auto; font-weight: bold;">Fetch</button>
+                </div>
+            </div>
+
+            <div class="doc-type-card">
+                <label class="radio-label">
+                    <input type="radio" name="docType" value="invoice" checked> Invoice Document
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="docType" value="quotation"> Quotation/Estimate
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>Customer/Company Name</label>
+                <input type="text" id="customerName" placeholder="Enter recipient details..." required>
+            </div>
+
+            <div class="form-group">
+                <label>Billing Currency</label>
+                <select id="currency">
+                    <option value="LKR">LKR (Sri Lankan Rupee)</option>
+                    <option value="USD">USD (US Dollar)</option>
+                </select>
+            </div>
+
+            <h3>Line Items</h3>
+            <table id="itemsTable">
+                <thead>
+                    <tr>
+                        <th width="35%">Description</th>
+                        <th width="15%">Unit Price</th>
+                        <th width="10%">Qty</th>
+                        <th width="15%">Disc %</th>
+                        <th width="10%">Free</th>
+                        <th width="15%">Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button class="btn-add" onclick="addItemRow()">+ Add Row</button>
+                <button onclick="resetForm()" style="background: #f1f5f9; color: #475569;">Reset All Fields</button>
+            </div>
+
+            <div class="form-group" style="margin-top: 35px; max-width: 220px; margin-left: auto;">
+                <label>Applied Global Discount (%)</label>
+                <input type="number" id="globalDiscount" placeholder="0" min="0" max="100">
+            </div>
+
+            <button class="btn-generate" onclick="generateInvoice()">Download Professional PDF</button>
+        </div>
+    </div>
+
+    <!-- History Section -->
+    <div id="section-history" class="page-section">
+        <div class="container">
+            <h1>Document Tracking</h1>
+            <div
+                style="background: #f8fafc; padding: 25px; border-radius: 12px; margin-bottom: 35px; border: 1px solid #e2e8f0;">
+                <label style="margin-bottom: 12px; display: block; color: #1e293b;">Quick Document Recall (By
+                    ID)</label>
+                <div style="display: flex; gap: 12px;">
+                    <input type="text" id="recallNumber" placeholder="Enter ID (e.g. 28122501)..."
+                        style="background: white;">
+                    <button onclick="recallInvoice()" style="background: #1e293b; color: white; min-width: 140px;">Fetch
+                        & Edit</button>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; border: none;">Recent Activity</h3>
+                <button onclick="loadHistory()"
+                    style="background: transparent; color: #20B2AA; padding: 0; font-size: 13px;">Refresh Feed</button>
+            </div>
+
+            <div id="historyList" style="max-height: 600px; overflow-y: auto; padding-right: 5px;">
+                <p style="text-align: center; color: #94a3b8; padding: 40px;">Loading historical data...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payments Section -->
+    <div id="section-payments" class="page-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+                <div>
+                    <h1>Payments Hub</h1>
+                    <p style="color: #64748b; margin: 0;">Manage settlements and view transaction history.</p>
+                </div>
+                <button onclick="loadPaymentsDashboard()"
+                    style="background: #f1f5f9; color: #475569; font-size: 12px; padding: 10px 20px;">Refresh
+                    Lists</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <!-- Pending List -->
+                <div>
+                    <h3
+                        style="display: flex; align-items: center; gap: 10px; color: #e11d48; margin-bottom: 20px; font-size: 18px;">
+                        <span style="width: 8px; height: 8px; background: #e11d48; border-radius: 50%;"></span>
+                        Pending Settlements
+                    </h3>
+                    <div id="pendingPaymentsList" style="display: flex; flex-direction: column; gap: 15px;">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Completed List -->
+                <div>
+                    <h3
+                        style="display: flex; align-items: center; gap: 10px; color: #16a34a; margin-bottom: 20px; font-size: 18px;">
+                        <span style="width: 8px; height: 8px; background: #16a34a; border-radius: 50%;"></span>
+                        Payment Registry
+                    </h3>
+                    <div id="completedPaymentsList" style="display: flex; flex-direction: column; gap: 15px;">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finance Section -->
+    <div id="section-finance" class="page-section">
+        <div class="container">
+            <h1>Finance Hub</h1>
+            <p style="color: #64748b; margin-bottom: 35px;">Real-time financial performance and document analytics.</p>
+
+            <div class="analytics-grid">
+                <div class="stat-card billed">
+                    <span class="stat-label">Total Billed</span>
+                    <span id="totalInvoiced" class="stat-value">LKR 0.00</span>
+                </div>
+                <div class="stat-card collected">
+                    <span class="stat-label">Actual Revenue</span>
+                    <span id="totalCollected" class="stat-value">LKR 0.00</span>
+                </div>
+                <div class="stat-card pending">
+                    <span class="stat-label">Outstanding Balance</span>
+                    <span id="totalPending" class="stat-value">LKR 0.00</span>
+                </div>
+                <div class="stat-card summary">
+                    <span class="stat-label">Document Summary</span>
+                    <span id="docCounts" style="font-size: 18px; font-weight: 700; color: #1e293b; margin-top: 5px;">0
+                        Inv / 0 Quot</span>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 50px; padding: 25px; background: #f1f5f9; border-radius: 12px; font-size: 14px; color: #475569; line-height: 1.6;">
+                <strong style="color: #1e293b;">Security Policy:</strong> This financial data is restricted to
+                administrative accounts. Ensure all physical cash payments and bank transfers and logged accurately in
+                the History tracker to maintain balance sheet integrity.
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="margin-top: 0; font-size: 20px; color: #1e293b;">Close Payment</h2>
+            <p id="paymentInvoiceNum"
+                style="background: #f1f5f9; padding: 12px; color: #20B2AA; font-weight: 700; border-radius: 8px; margin-bottom: 25px;">
+            </p>
+
+            <div class="form-group">
+                <label>Received Via:</label>
+                <select id="paymentMethodSelect" style="border-width: 2px;">
+                    <option value="Cash">💵 Cash Collection</option>
+                    <option value="Bank Transfer">🏦 Direct Bank Transfer</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button onclick="confirmPayment()" style="flex: 2; background: #22c55e; color: white;">Confirm
+                    Transaction</button>
+                <button onclick="closePaymentModal()"
+                    style="flex: 1; background: #f1f5f9; color: #64748b;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=6"></script>
+</body>
+
+</html>
